@@ -1,0 +1,78 @@
+pdsemu_test: all ok (0 failed)
+[ 20102] loc: /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/tmp.OwIQe2uYzP/var/loc.on present: pds=1 session=0
+FAIL test/loc_test.c:99: nrel == 1 && rel[0].op == 1
+[ 20102] loc: PDS relay: kernel says kern.sweet_qmux_pds 1 (locationd's PDS comes here)
+[ 20112] loc: session start for locationd (pds=1), interval 1000 ms
+[ 20112] loc: > 0x0020 INFORM_CLIENT_REVISION 2 (txn 1, 7 TLV bytes)
+[ 20122] loc: < 0x0020 response ok (error 0x0)
+[ 20132] loc: > 0x0021 REG_EVENTS 0x183 (txn 2, 11 TLV bytes)
+[ 20132] loc: < 0x0021 response ok (error 0x0)
+[ 20142] loc: > 0x0022 START session 1 periodic (txn 3, 25 TLV bytes)
+[ 20142] loc: < 0x0022 response ok (error 0x0)
+[ 20152] loc: fix #1 status 0 lat 1.25 lon 2.50 unc -1 m tech 0x0 utc no
+FAIL test/loc_test.c:112: nrel == r0 + 1 && rel[r0].op == 3 && rel[r0].code == 0x0001 && rel[r0].len == 4 + 3 + PDS_FIX_TLV_LEN && rel_data[r0][4] == 0x13
+[ 20162] loc: session stop (locationd stopped), 1 fixes (1 good) in 0 s
+[ 20162] loc: > 0x0023 STOP session 1 (txn 4, 4 TLV bytes)
+[ 20162] loc: < 0x0023 response ok (error 0x0)
+[ 20172] loc: > 0x0021 REG_EVENTS 0 (txn 5, 11 TLV bytes)
+[ 20172] loc: < 0x0021 response ok (error 0x0)
+[ 20192] loc: session start for locationd (pds=1), interval 1000 ms
+[ 20192] loc: > 0x0021 REG_EVENTS 0x183 (txn 6, 11 TLV bytes)
+[ 20192] loc: < 0x0021 response ok (error 0x0)
+[ 20202] loc: > 0x0022 START session 1 periodic (txn 7, 25 TLV bytes)
+[ 20202] loc: < 0x0022 response ok (error 0x0)
+[ 30213] loc: /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/tmp.OwIQe2uYzP/var/loc.on present: (no words) session=0
+[ 30213] loc: session stop (pds word gone), 0 fixes (0 good) in 10 s
+[ 30213] loc: > 0x0023 STOP session 1 (txn 8, 4 TLV bytes)
+FAIL test/loc_test.c:126: nrel == r0 + 1 && rel[r0].op == 4
+[ 30213] loc: < 0x0023 response ok (error 0x0)
+[ 30223] loc: > 0x0021 REG_EVENTS 0 (txn 9, 11 TLV bytes)
+[ 30223] loc: < 0x0021 response ok (error 0x0)
+[ 40234] loc: /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/tmp.OwIQe2uYzP/var/loc.on present: probe=1 session=0
+[ 40234] loc: > 0x0032 GET_SERVICE_REVISION (probe) (txn 10, 0 TLV bytes)
+[ 40234] loc: < 0x0032 response ok (error 0x0)
+qmi: type 2 txn 10 msg 0x32 len 7: [0x2/4 00 00 00 00]
+[ 43334] loc: no indication for 0x0032 in 3000 ms (response only)
+[ 43334] loc: > 0x003b GET_ENGINE_LOCK (probe, read-only) (txn 11, 0 TLV bytes)
+[ 43334] loc: < 0x003b response ok (error 0x0)
+qmi: type 2 txn 11 msg 0x3b len 7: [0x2/4 00 00 00 00]
+[ 46434] loc: no indication for 0x003b in 3000 ms (response only)
+[ 46434] loc: > 0x0033 GET_FIX_CRITERIA (probe) (txn 12, 0 TLV bytes)
+[ 46434] loc: < 0x0033 response ok (error 0x0)
+qmi: type 2 txn 12 msg 0x33 len 7: [0x2/4 00 00 00 00]
+[ 49534] loc: no indication for 0x0033 in 3000 ms (response only)
+[ 49534] loc: > 0x0036 GET_PREDICTED_ORBITS_DATA_SOURCE (probe) (txn 13, 0 TLV bytes)
+[ 49534] loc: < 0x0036 response ok (error 0x0)
+qmi: type 2 txn 13 msg 0x36 len 7: [0x2/4 00 00 00 00]
+[ 52634] loc: no indication for 0x0036 in 3000 ms (response only)
+[ 62635] loc: /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/tmp.OwIQe2uYzP/var/loc.on present: pds=1 session=0
+[ 62635] loc: session start for locationd (pds=1), interval 1000 ms
+[ 62635] loc: > 0x0021 REG_EVENTS 0x183 (txn 14, 11 TLV bytes)
+[ 67745] loc: no response to 0x0021 REG_EVENTS 0x183 in 5000 ms
+[ 67745] loc: request timeout (failure 1 of 3)
+[ 67745] loc: > 0x0022 START session 1 periodic (txn 15, 25 TLV bytes)
+[ 72855] loc: no response to 0x0022 START session 1 periodic in 5000 ms
+[ 72855] loc: request timeout (failure 2 of 3)
+[ 72855] loc: session start for locationd (pds=1), interval 1000 ms
+[ 72855] loc: > 0x0021 REG_EVENTS 0x183 (txn 16, 11 TLV bytes)
+[ 77965] loc: no response to 0x0021 REG_EVENTS 0x183 in 5000 ms
+[ 77965] loc: request timeout (failure 3 of 3)
+[ 77965] loc: DROPPED after 3 failures in a row: no LOC requests until /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/tmp.OwIQe2uYzP/var/loc.on changes
+[ 77965] loc: > 0x0023 STOP session 1 (txn 17, 4 TLV bytes)
+[ 77985] loc: < 0x0023 response ok (error 0x0)
+[ 77995] loc: > 0x0021 REG_EVENTS 0 (txn 18, 11 TLV bytes)
+[ 77995] loc: < 0x0021 response ok (error 0x0)
+[ 88006] loc: /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/tmp.OwIQe2uYzP/var/loc.on changed: LOC allowed again
+[ 88006] loc: /var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/tmp.OwIQe2uYzP/var/loc.on present: session=60
+[ 88006] loc: session start for test (session=), interval 1000 ms
+[ 88006] loc: > 0x0021 REG_EVENTS 0x183 (txn 19, 11 TLV bytes)
+[ 88016] loc: < 0x0021 response ok (error 0x0)
+[ 88026] loc: > 0x0022 START session 1 periodic (txn 20, 25 TLV bytes)
+[ 88026] loc: < 0x0022 response ok (error 0x0)
+[ 88036] loc: shutdown (SIGTERM)
+[ 88036] loc: session stop (SIGTERM), 0 fixes (0 good) in 0 s
+[ 88046] loc: > 0x0023 STOP session 1 (txn 21, 4 TLV bytes)
+[ 88046] loc: < 0x0023 response ok (error 0x0)
+[ 88056] loc: > 0x0021 REG_EVENTS 0 (txn 22, 11 TLV bytes)
+[ 88056] loc: < 0x0021 response ok (error 0x0)
+loc_test: FAILED (3 failed)

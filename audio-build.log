@@ -1,0 +1,44 @@
+camera_device.c:4427:60: warning: 'CVBufferGetAttachment' is deprecated: first deprecated in iOS 15.0 [-Wdeprecated-declarations]
+ 4427 |         CFTypeRef ours = image != NULL && md_attachment != NULL ? CVBufferGetAttachment(image, md_attachment, NULL) : NULL, theirs;
+      |                                                                   ^~~~~~~~~~~~~~~~~~~~~
+      |                                                                   CVBufferCopyAttachment
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/CoreVideo.framework/Headers/CVBuffer.h:106:33: note: 'CVBufferGetAttachment' has been explicitly marked deprecated here
+  106 | CV_EXPORT CFTypeRef CV_NULLABLE CVBufferGetAttachment( CVBufferRef CV_NONNULL buffer, CFStringRef CV_NONNULL key, CVAttachmentMode * CV_NULLABLE attachmentMode )  API_DEPRECATED_WITH_REPLACEMENT("CVBufferCopyAttachment", macos(10.4, 12.0), ios(4.0,15.0), tvos(9.0, 15.0), watchos(4.0, 8.0));
+      |                                 ^
+1 warning generated.
+out/RedwoodAudio.driver: valid on disk
+out/RedwoodAudio.driver: satisfies its Designated Requirement
+Format=bundle with Mach-O thin (arm64)
+CodeDirectory v=20400 size=2122 flags=0x2(adhoc) hashes=60+3 location=embedded
+Hash type=sha256 size=32
+CDHash=c159563ee8696fb1d00c8d74d89f17088c63c665
+      cmd LC_CODE_SIGNATURE
+  cmdsize 16
+  dataoff 241984
+ datasize 20192
+Executable=/Users/runner/work/ios-redfin/ios-redfin/repo/phone/audio/out/mic_test
+[Dict]
+	[Key] com.apple.private.tcc.allow
+	[Value]
+		[Array]
+			[String] kTCCServiceMicrophone
+	[Key] com.apple.security.device.audio-input
+	[Value]
+		[Bool] true
+	[Key] platform-application
+	[Value]
+		[Bool] true
+-rwxr-xr-x  1 runner  staff   86496 Dec  7 02:25 out/camera_avtest
+-rwxr-xr-x  1 runner  staff  121952 Dec  7 02:25 out/camera_test
+-rwxr-xr-x  1 runner  staff   68752 Dec  7 02:25 out/mg_test
+-rwxr-xr-x  1 runner  staff   88704 Dec  7 02:26 out/mic_test
+-rwxr-xr-x  1 runner  staff   87920 Dec  7 02:25 out/sound_test
+-rwxr-xr-x  1 runner  staff   73136 Dec  7 02:25 out/vt_test
+
+out/RedwoodAudio.driver:
+total 528
+drwxr-xr-x  3 runner  staff      96 Dec  7 02:25 _CodeSignature
+drwxr-xr-x  5 runner  staff     160 Dec  7 02:25 .
+drwxr-xr-x  9 runner  staff     288 Dec  7 02:26 ..
+-rw-r--r--  1 runner  staff    1048 Dec  7 02:25 Info.plist
+-rwxr-xr-x  1 runner  staff  262176 Dec  7 02:25 RedwoodAudio
