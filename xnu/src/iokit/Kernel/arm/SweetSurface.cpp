@@ -132,9 +132,9 @@ uint32_t
 sweet_surface_ubwc_boot(void)
 {
 	if (sweet_ubwc_boot_v < 0) {
-		int m = 2;
+		int m = 0;
 		PE_parse_boot_argn("sweetubwc", &m, sizeof(m));
-		sweet_ubwc_boot_v = m < 0 || m > 2 ? 2 : m;
+		sweet_ubwc_boot_v = m < 0 || m > 2 ? 0 : m;
 	}
 	return (uint32_t)sweet_ubwc_boot_v;
 }
@@ -281,6 +281,9 @@ sweet_surface_scan_reserve(void)
 		}
 		IOLog("SWEET SURF: ubwc: boot-arg sweetubwc=%u: slots %#llx bytes, kern.sweet_ubwc_disp %d\n",
 		    sweet_surface_ubwc_boot(), sweet_surface_scan_len(), sweet_ubwc_disp);
+	} else {
+		IOLog("SWEET SURF: ubwc: off (sweetubwc=0): slots %#llx bytes, kern.sweet_ubwc_disp %d\n",
+		    sweet_surface_scan_len(), sweet_ubwc_disp);
 	}
 	if (want > SWEET_SCAN_SLOTS - 1) {
 		want = SWEET_SCAN_SLOTS - 1;

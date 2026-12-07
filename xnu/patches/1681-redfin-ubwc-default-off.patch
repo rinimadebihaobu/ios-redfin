@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Codex <noreply@openai.com>
+Date: Mon, 7 Dec 2026 15:00:00 +0800
+Subject: [PATCH] 1681 redfin: default UBWC display surfaces off
+
+1320 made sweetubwc=2 the compiled default. That enabled UBWC-sized
+scanout slots and compressed display surfaces even when the command line
+did not ask for them; rci8/rci9 then took GPU faults and resets. Use the
+safe 0 default again, keep sweetubwc=1|2 as explicit opt-ins, and log the
+off state so every boot record shows which path was taken.
+
+---
+ iokit/Kernel/arm/SweetSurface.cpp | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+diff --git a/iokit/Kernel/arm/SweetSurface.cpp b/iokit/Kernel/arm/SweetSurface.cpp
+index d62d8ad4..d538da99 100644
+--- a/iokit/Kernel/arm/SweetSurface.cpp
++++ b/iokit/Kernel/arm/SweetSurface.cpp
+@@ -132,9 +132,9 @@ uint32_t
+ sweet_surface_ubwc_boot(void)
+ {
+ 	if (sweet_ubwc_boot_v < 0) {
+-		int m = 2;
++		int m = 0;
+ 		PE_parse_boot_argn("sweetubwc", &m, sizeof(m));
+-		sweet_ubwc_boot_v = m < 0 || m > 2 ? 2 : m;
++		sweet_ubwc_boot_v = m < 0 || m > 2 ? 0 : m;
+ 	}
+ 	return (uint32_t)sweet_ubwc_boot_v;
+ }
+@@ -281,6 +281,9 @@ sweet_surface_scan_reserve(void)
+ 		}
+ 		IOLog("SWEET SURF: ubwc: boot-arg sweetubwc=%u: slots %#llx bytes, kern.sweet_ubwc_disp %d\n",
+ 		    sweet_surface_ubwc_boot(), sweet_surface_scan_len(), sweet_ubwc_disp);
++	} else {
++		IOLog("SWEET SURF: ubwc: off (sweetubwc=0): slots %#llx bytes, kern.sweet_ubwc_disp %d\n",
++		    sweet_surface_scan_len(), sweet_ubwc_disp);
+ 	}
+ 	if (want > SWEET_SCAN_SLOTS - 1) {
+ 		want = SWEET_SCAN_SLOTS - 1;
+-- 
+2.53.0
